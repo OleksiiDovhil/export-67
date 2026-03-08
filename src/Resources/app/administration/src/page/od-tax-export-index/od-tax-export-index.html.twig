@@ -1,0 +1,148 @@
+{% block od_tax_export_index %}
+<sw-page class="od-tax-export-index">
+    <template #smart-bar-header>
+        <h2>{{ $t('od-tax-export.general.mainMenuItemGeneral') }}</h2>
+    </template>
+
+    <template #content>
+        <mt-tabs
+            class="od-tax-export-index__tabs"
+            :items="tabItems"
+            positionIdentifier="od-tax-export-tabs"
+            @new-item-active="activeTab = $event"
+        />
+
+        {# ===== INVOICES TAB ===== #}
+        <mt-card v-if="activeTab === 'invoices'" :title="$t('od-tax-export.tabs.invoices')">
+            <sw-container columns="1fr 1fr" gap="16px">
+                <mt-datepicker
+                    :label="$t('od-tax-export.labels.dateFrom')"
+                    :value="dateFrom"
+                    @update:value="onDateFromChange"
+                    dateType="date"
+                />
+                <mt-datepicker
+                    :label="$t('od-tax-export.labels.dateTo')"
+                    :value="dateTo"
+                    @update:value="onDateToChange"
+                    dateType="date"
+                />
+            </sw-container>
+
+            <div class="od-tax-export-index__actions" style="display: flex; gap: 8px; margin-top: 16px;">
+                <mt-button
+                    v-if="previewMode === 'button'"
+                    variant="ghost"
+                    :isLoading="isPreviewLoading"
+                    :disabled="!dateFrom || !dateTo"
+                    @click="loadPreview"
+                >
+                    {{ $t('od-tax-export.labels.preview') }}
+                </mt-button>
+                <mt-button
+                    variant="primary"
+                    :isLoading="isLoading"
+                    :disabled="!dateFrom || !dateTo"
+                    @click="downloadInvoices"
+                    class="od-tax-export-index__download-btn"
+                >
+                    {{ $t('od-tax-export.labels.download') }}
+                </mt-button>
+            </div>
+
+            {# Stale data indicator #}
+            <mt-banner v-if="previewStale && previewMode === 'button'" variant="info" style="margin-top: 16px;">
+                {{ $t('od-tax-export.preview.datesChanged') }}
+            </mt-banner>
+            <mt-banner v-if="previewStale && previewMode === 'auto'" variant="info" style="margin-top: 16px;">
+                {{ $t('od-tax-export.preview.datesChangedAutoload') }}
+            </mt-banner>
+
+            {# Preview table #}
+            <template v-if="previewData.length > 0 || previewLoaded">
+                <sw-data-grid
+                    v-if="previewData.length > 0"
+                    :dataSource="previewData"
+                    :columns="previewColumns"
+                    :isLoading="isPreviewLoading"
+                    :showSelection="false"
+                    :showActions="false"
+                    :compactMode="true"
+                    style="margin-top: 16px;"
+                    :class="{ 'od-tax-export-index__preview--stale': previewStale }"
+                />
+
+                <mt-banner v-if="previewData.length === 0 && previewLoaded && !isPreviewLoading" variant="info" style="margin-top: 16px;">
+                    {{ $t('od-tax-export.preview.noData') }}
+                </mt-banner>
+
+                {# Pagination controls #}
+                <div v-if="previewTotal > 0" style="display: flex; align-items: center; justify-content: space-between; margin-top: 16px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span>{{ $t('od-tax-export.labels.rowsPerPage') }}:</span>
+                        <mt-select
+                            :value="String(previewLimit)"
+                            @update:value="onLimitChange"
+                            :options="limitOptions"
+                            size="small"
+                            style="width: 100px;"
+                        />
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <mt-button size="small" :disabled="previewPage <= 1" @click="onPageChange(previewPage - 1)">
+                            &laquo;
+                        </mt-button>
+                        <span>{{ previewPage }} / {{ maxPage }}</span>
+                        <mt-button size="small" :disabled="previewPage >= maxPage" @click="onPageChange(previewPage + 1)">
+                            &raquo;
+                        </mt-button>
+                    </div>
+                </div>
+
+                {# Max pages warning #}
+                <mt-banner v-if="totalPages > 10" variant="warning" style="margin-top: 8px;">
+                    {{ $t('od-tax-export.preview.maxPagesReached') }}
+                </mt-banner>
+            </template>
+        </mt-card>
+
+        {# ===== REVENUE TAB ===== #}
+        <mt-card v-if="activeTab === 'revenue'" :title="$t('od-tax-export.tabs.revenue')">
+            <sw-container columns="1fr 1fr 1fr" gap="16px">
+                <mt-datepicker
+                    :label="$t('od-tax-export.labels.dateFrom')"
+                    :value="dateFrom"
+                    @update:value="dateFrom = $event"
+                    dateType="date"
+                />
+                <mt-datepicker
+                    :label="$t('od-tax-export.labels.dateTo')"
+                    :value="dateTo"
+                    @update:value="dateTo = $event"
+                    dateType="date"
+                />
+                <mt-select
+                    :label="$t('od-tax-export.labels.period')"
+                    :value="period"
+                    @update:value="period = $event"
+                    :options="periodOptions"
+                />
+            </sw-container>
+
+            <mt-banner variant="info" style="margin: 16px 0;">
+                {{ $t('od-tax-export.preview.revenueNotAvailable') }}
+            </mt-banner>
+
+            <mt-button
+                variant="primary"
+                :isLoading="isLoading"
+                :disabled="!dateFrom || !dateTo"
+                @click="downloadRevenue"
+                class="od-tax-export-index__download-btn"
+            >
+                {{ $t('od-tax-export.labels.download') }}
+            </mt-button>
+        </mt-card>
+    </template>
+</sw-page>
+{% endblock %}

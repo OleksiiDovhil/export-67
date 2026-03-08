@@ -1,0 +1,14 @@
+{
+  "name": "od-tax-export-e2e",
+  "private": true,
+  "scripts": {
+    "test": "npx playwright test --project=sw67",
+    "report": "npx playwright show-report reports/html/latest"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^25.3.4",
+    "typescript": "^5.9.3",
+    "xlsx": "^0.18.5"
+  }
+}

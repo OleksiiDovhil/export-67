@@ -1,0 +1,10 @@
+services:
+  shopware:
+    image: dockware/dev:6.7.2.2
+    ports:
+      - "8067:80"
+      - "44367:443"
+    volumes:
+      - .:/var/www/html/custom/plugins/OdTaxExport
+    environment:
+      XDEBUG_ENABLED: 0

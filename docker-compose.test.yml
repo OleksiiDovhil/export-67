@@ -1,0 +1,9 @@
+services:
+  shopware-test:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    ports:
+      - "9067:80"
+    environment:
+      XDEBUG_ENABLED: 0

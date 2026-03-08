@@ -1,0 +1,45 @@
+{
+    "od-tax-export": {
+        "general": {
+            "mainMenuItemGeneral": "Steuerexport",
+            "descriptionTextModule": "Rechnungen und Umsatzübersichten nach Excel exportieren"
+        },
+        "tabs": {
+            "invoices": "Rechnungen & Gutschriften",
+            "revenue": "Umsatzübersicht"
+        },
+        "labels": {
+            "dateFrom": "Datum von",
+            "dateTo": "Datum bis",
+            "period": "Zeitraum",
+            "download": "Excel herunterladen",
+            "preview": "Vorschau",
+            "rowsPerPage": "Zeilen pro Seite"
+        },
+        "periods": {
+            "daily": "Täglich",
+            "weekly": "Wöchentlich",
+            "monthly": "Monatlich"
+        },
+        "preview": {
+            "datesChanged": "Datumsbereich geändert — klicken Sie auf Vorschau zum Aktualisieren",
+            "datesChangedAutoload": "Datumsbereich geändert, wird aktualisiert...",
+            "maxPagesReached": "Dies ist eine Vorschau. Laden Sie den vollständigen Bericht für alle Daten herunter.",
+            "noData": "Keine Daten für den ausgewählten Zeitraum gefunden.",
+            "revenueNotAvailable": "Eine Echtzeitvorschau ist für Umsatzübersichten aufgrund komplexer Aggregationen, die die Systemleistung beeinträchtigen können, nicht verfügbar. Bitte laden Sie den Bericht direkt herunter."
+        },
+        "columns": {
+            "documentNumber": "Belegnr.",
+            "documentDate": "Datum",
+            "orderNumber": "Bestellnr.",
+            "customerName": "Kunde",
+            "country": "Land",
+            "netAmount": "Netto",
+            "taxRate": "Steuersatz",
+            "taxAmount": "Steuer",
+            "grossAmount": "Brutto",
+            "documentType": "Typ",
+            "currency": "Währung"
+        }
+    }
+}

@@ -1,0 +1,18 @@
+vendor/
+node_modules/
+tests/e2e/node_modules/
+tests/e2e/reports/html/
+tests/e2e/.auth/
+tests/e2e/test-results/
+tests/e2e/playwright-report/
+.idea/
+.phpunit.cache/
+docs/.obsidian/workspace.json
+docs/.obsidian/workspace-mobile.json
+docs/.obsidian/cache/
+# Runtime symlinks
+src/OdTaxExport.php
+src/Controller
+src/Command
+src/Service
+src/Resources/config

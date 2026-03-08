@@ -1,0 +1,45 @@
+{
+    "od-tax-export": {
+        "general": {
+            "mainMenuItemGeneral": "Tax Export",
+            "descriptionTextModule": "Export invoices and revenue summaries to Excel"
+        },
+        "tabs": {
+            "invoices": "Invoices & Credit Notes",
+            "revenue": "Revenue Summary"
+        },
+        "labels": {
+            "dateFrom": "Date from",
+            "dateTo": "Date to",
+            "period": "Period",
+            "download": "Download Excel",
+            "preview": "Preview",
+            "rowsPerPage": "Rows per page"
+        },
+        "periods": {
+            "daily": "Daily",
+            "weekly": "Weekly",
+            "monthly": "Monthly"
+        },
+        "preview": {
+            "datesChanged": "Dates changed — click Preview to refresh",
+            "datesChangedAutoload": "Dates changed, updating...",
+            "maxPagesReached": "This is a preview. Download the full report for complete data.",
+            "noData": "No data found for the selected date range.",
+            "revenueNotAvailable": "Real-time preview is not available for revenue summaries due to complex aggregations that may impact system performance. Please download the report directly."
+        },
+        "columns": {
+            "documentNumber": "Document No.",
+            "documentDate": "Date",
+            "orderNumber": "Order No.",
+            "customerName": "Customer",
+            "country": "Country",
+            "netAmount": "Net",
+            "taxRate": "Tax Rate",
+            "taxAmount": "Tax",
+            "grossAmount": "Gross",
+            "documentType": "Type",
+            "currency": "Currency"
+        }
+    }
+}

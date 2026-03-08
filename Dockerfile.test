@@ -1,0 +1,6 @@
+FROM dockware/dev:6.7.2.2
+COPY --chown=www-data:www-data . /var/www/html/custom/plugins/OdTaxExport
+RUN ln -sfn /var/www/html/custom/plugins/OdTaxExport/src/Resources/app \
+            /var/www/html/custom/plugins/OdTaxExport/backend/src/Resources/app
+ENV XDEBUG_ENABLED=0
+ENV SHOPWARE_SKIP_ENTITY_SCHEMA_DUMP=1
