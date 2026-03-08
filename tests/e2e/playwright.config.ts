@@ -2,6 +2,10 @@ import { defineConfig, devices } from '@playwright/test';
 import path from 'path';
 
 const timestamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 16);
+const ticket = process.env.TICKET;
+const reportPath = ticket
+    ? path.join(__dirname, '..', '..', '..', 'tests', 'sw67', ticket, timestamp)
+    : path.join(__dirname, '..', '..', '..', 'tests', 'sw67', timestamp);
 
 export default defineConfig({
     testDir: './specs',
@@ -10,19 +14,20 @@ export default defineConfig({
     workers: 1,
     retries: 0,
     use: {
-        screenshot: 'only-on-failure',
+        screenshot: 'on',
         trace: 'retain-on-failure',
     },
     globalSetup: './helpers/global-setup.ts',
     reporter: [
-        ['html', { outputFolder: `reports/html/${timestamp}`, open: 'never' }],
+        ['line'],
+        ['html', { outputFolder: reportPath, open: 'never' }],
     ],
     projects: [
         {
             name: 'sw67',
             use: {
                 ...devices['Desktop Chrome'],
-                baseURL: 'http://localhost:9067',
+                baseURL: process.env.BASE_URL || 'http://localhost:9067',
                 storageState: path.join(__dirname, '.auth', 'state-sw67.json'),
             },
         },
