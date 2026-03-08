@@ -51,7 +51,7 @@ $COMPOSE exec -T "$SVC" php bin/console cache:clear
 
 echo "=== Building admin assets ==="
 $COMPOSE exec -T "$SVC" php bin/console bundle:dump
-$COMPOSE exec -T "$SVC" bin/build-administration.sh
+$COMPOSE exec -T -e NODE_OPTIONS='--max-old-space-size=2048' "$SVC" bin/build-administration.sh
 
 echo "=== Seeding test data ==="
 $COMPOSE exec -T "$SVC" php bin/console od:tax-export:seed
@@ -60,7 +60,7 @@ echo "=== Running Playwright tests (project=$PROJECT) ==="
 cd tests/e2e
 npm install
 npx playwright install chromium
-npx playwright test --project="$PROJECT"
+TICKET="${TICKET:-}" npx playwright test --project="$PROJECT"
 TEST_EXIT=$?
 cd ../..
 
